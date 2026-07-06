@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const EXTERNAL_URL = 'https://www.trendingvideos.online/';
 
@@ -13,10 +13,10 @@ function LiveBadge({ visible }: { visible: boolean }) {
       className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50"
       aria-label="Live broadcast indicator"
       style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.3s ease 0.1s' }}
-      aria-live="polite"
+      role="status"
     >
       <div className="flex items-center gap-2 bg-black/50 border border-white/10 rounded-full px-3.5 py-1.5 backdrop-blur-md shadow-lg shadow-black/20">
-        <span className="relative flex h-2 w-2">
+        <span className="relative flex h-2 w-2" aria-hidden="true">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.8)]" />
         </span>
@@ -29,13 +29,9 @@ function LiveBadge({ visible }: { visible: boolean }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  CTA Button                                                         */
+/*  CTA Section                                                        */
 /* ------------------------------------------------------------------ */
-function CtaButton({ visible }: { visible: boolean }) {
-  const handleClick = useCallback(() => {
-    window.open(EXTERNAL_URL, '_blank', 'noopener,noreferrer');
-  }, []);
-
+function CtaSection({ visible }: { visible: boolean }) {
   return (
     <div
       className="w-full max-w-md"
@@ -77,7 +73,7 @@ function CtaButton({ visible }: { visible: boolean }) {
 function Footer() {
   return (
     <footer className="absolute bottom-0 left-0 right-0 z-20 px-6 py-4 sm:px-8 sm:py-5">
-      <nav aria-label="Legal">
+      <nav aria-label="Legal links">
         <ul className="flex items-center justify-center gap-4 sm:gap-6 text-[11px] sm:text-xs text-white/35">
           <li>
             <a
@@ -140,7 +136,7 @@ export default function Home() {
 
   return (
     <main className="relative flex flex-col items-center justify-center w-full min-h-dvh overflow-hidden bg-black select-none">
-      {/* ---- Video Background ---- */}
+      {/* Video Background — local asset */}
       <video
         ref={videoRef}
         autoPlay
@@ -151,24 +147,22 @@ export default function Home() {
         tabIndex={-1}
         className="absolute inset-0 w-full h-full object-cover scale-[1.05]"
         aria-hidden="true"
+        poster="/assets/poster.jpg"
       >
-        <source
-          src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4"
-          type="video/mp4"
-        />
+        <source src="/assets/background.mp4" type="video/mp4" />
       </video>
 
-      {/* ---- Dark Overlay (45%) ---- */}
+      {/* Dark Overlay (45%) */}
       <div
         className="absolute inset-0 bg-black/45 transition-opacity duration-300"
         style={{ opacity: ready ? 1 : 0 }}
         aria-hidden="true"
       />
 
-      {/* ---- LIVE Badge ---- */}
+      {/* LIVE Badge */}
       <LiveBadge visible={ready} />
 
-      {/* ---- Center Content ---- */}
+      {/* Center Content */}
       <div
         className="relative z-10 flex flex-col items-center text-center px-6"
         style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.3s ease 0.12s' }}
@@ -189,16 +183,16 @@ export default function Home() {
         </p>
 
         {/* CTA */}
-        <CtaButton visible={ready} />
+        <CtaSection visible={ready} />
       </div>
 
-      {/* ---- Bottom Gradient ---- */}
+      {/* Bottom Gradient */}
       <div
         className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10"
         aria-hidden="true"
       />
 
-      {/* ---- Footer ---- */}
+      {/* Footer */}
       <Footer />
     </main>
   );
