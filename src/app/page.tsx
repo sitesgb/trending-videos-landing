@@ -87,6 +87,31 @@ export default function Home() {
           </svg>
           <span className="drop-shadow-md">Watch Full Video</span>
         </button>
+
+        {/* Second CTA — Join Live Stream */}
+        <button
+          className="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 text-white font-medium text-base sm:text-lg tracking-wide rounded-full px-8 py-4 sm:px-12 sm:py-5 backdrop-blur-md shadow-2xl shadow-black/40 transition-all duration-500 ease-out hover:scale-105 hover:shadow-[0_0_60px_rgba(255,255,255,0.12)] active:scale-[0.98] cursor-pointer min-h-[56px] sm:min-h-[64px] mt-5"
+          aria-label="Join Live Stream"
+        >
+          {/* Signal / Broadcast Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110 drop-shadow-lg"
+          >
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+          </svg>
+          <span className="drop-shadow-md">Join Live Stream</span>
+        </button>
       </div>
 
       {/* Bottom Gradient Fade */}
