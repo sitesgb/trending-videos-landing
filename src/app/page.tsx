@@ -71,6 +71,7 @@ export default function Home() {
         <button
           className="group flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 text-white font-medium text-base sm:text-lg tracking-wide rounded-full px-8 py-4 sm:px-12 sm:py-5 backdrop-blur-md shadow-2xl shadow-black/40 transition-all duration-500 ease-out hover:scale-105 hover:shadow-[0_0_60px_rgba(255,255,255,0.12)] active:scale-[0.98] cursor-pointer"
           aria-label="Watch Full Video"
+          onClick={() => window.open('https://www.trendingvideos.online/', '_blank', 'noopener,noreferrer')}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -90,6 +91,7 @@ export default function Home() {
         <button
           className="group flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 text-white font-medium text-sm sm:text-base tracking-wide rounded-full px-6 py-2.5 sm:px-8 sm:py-3 backdrop-blur-md shadow-xl shadow-black/30 transition-all duration-500 ease-out hover:scale-105 hover:shadow-[0_0_60px_rgba(255,255,255,0.12)] active:scale-[0.98] cursor-pointer mt-3"
           aria-label="Visit Our Website"
+          onClick={() => window.open('https://www.trendingvideos.online/', '_blank', 'noopener,noreferrer')}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
