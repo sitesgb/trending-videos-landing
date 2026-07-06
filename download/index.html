@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>HubVideo — Watch the Full Video</title>
+  <meta name="description" content="Continue to watch this video on HubVideo. Stream trending videos in full HD quality with no interruptions. Join millions of viewers on HubVideo." />
+  <link rel="canonical" href="https://hubvideo.com/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubvideo.com/" />
+  <meta property="og:title" content="HubVideo — Watch the Full Video" />
+  <meta property="og:description" content="Continue to watch this video on HubVideo. Stream trending videos in full HD quality with no interruptions." />
+  <meta property="og:image" content="https://hubvideo.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="HubVideo" />
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow-x:hidden}
+    body{font-family:'Geist',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000;color:#fff;antialiased;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:100dvh;overflow:hidden;user-select:none}
+
+    /* Video */
+    video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);z-index:0}
+
+    /* Overlay */
+    .overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1;opacity:0;transition:opacity .3s ease}
+    .overlay.show{opacity:1}
+
+    /* Bottom gradient */
+    .bottom-grad{position:absolute;bottom:0;left:0;right:0;height:10rem;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);pointer-events:none;z-index:10}
+
+    /* Center content */
+    .center{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.5rem;opacity:0;transition:opacity .3s ease .12s}
+    .center.show{opacity:1}
+
+    /* Logo */
+    .logo{font-size:.875rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:1.5rem}
+    @media(min-width:640px){.logo{font-size:1rem;margin-bottom:2rem}}
+
+    /* H1 */
+    h1{font-size:1.5rem;font-weight:700;line-height:1.2;letter-spacing:-.025em;color:#fff;margin-bottom:.75rem;max-width:42rem}
+    @media(min-width:640px){h1{font-size:2.25rem;margin-bottom:1rem}}
+    @media(min-width:768px){h1{font-size:3rem}}
+
+    /* Subtitle */
+    .subtitle{font-size:.875rem;color:rgba(255,255,255,.5);max-width:28rem;margin-bottom:2rem;line-height:1.625}
+    @media(min-width:640px){.subtitle{font-size:1rem;margin-bottom:2.5rem}}
+    @media(min-width:768px){.subtitle{font-size:1.125rem}}
+
+    /* CTA wrapper */
+    .cta-wrap{width:100%;max-width:28rem;opacity:0;transition:opacity .3s ease .15s}
+    .cta-wrap.show{opacity:1}
+
+    /* CTA button */
+    .cta{display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:500;font-size:1rem;letter-spacing:.025em;text-decoration:none;border-radius:1rem;padding:1rem 2rem;transition:all .3s ease-out;cursor:pointer}
+    .cta:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);transform:scale(1.03);box-shadow:0 0 50px rgba(255,255,255,.08)}
+    .cta:active{transform:scale(.98)}
+    .cta:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 0 4px #000}
+    .cta svg{width:1.25rem;height:1.25rem;transition:transform .3s ease}
+    .cta:hover svg{transform:translateX(2px)}
+    @media(min-width:640px){.cta{font-size:1.125rem;padding:1.125rem 2.5rem;border-radius:1.25rem}.cta svg{width:1.5rem;height:1.5rem}}
+
+    /* Note */
+    .note{margin-top:1rem;text-align:center;font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.625;padding:0 1rem}
+    @media(min-width:640px){.note{font-size:.875rem}}
+
+    /* LIVE badge */
+    .live{position:fixed;top:1rem;right:1rem;z-index:50;opacity:0;transition:opacity .3s ease .1s}
+    .live.show{opacity:1}
+    @media(min-width:640px){.live{top:1.5rem;right:1.5rem}}
+    .live-inner{display:flex;align-items:center;gap:.5rem;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:9999px;padding:.375rem .875rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px rgba(0,0,0,.2)}
+    .dot-wrap{position:relative;width:.5rem;height:.5rem}
+    .dot-ping{position:absolute;inset:0;border-radius:9999px;background:#ef4444;opacity:.75;animation:ping 1s cubic-bezier(0,0,.2,1) infinite}
+    .dot-solid{position:relative;border-radius:9999px;width:.5rem;height:.5rem;background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,.8)}
+    .live-text{font-size:.6875rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);user-select:none}
+    @media(min-width:640px){.live-text{font-size:.75rem}}
+
+    @keyframes ping{75%,100%{transform:scale(2);opacity:0}}
+
+    /* Footer */
+    footer{position:absolute;bottom:0;left:0;right:0;z-index:20;padding:1rem 1.5rem}
+    @media(min-width:640px){footer{padding:1.25rem 2rem}}
+    .footer-nav{display:flex;align-items:center;justify-content:center;gap:1rem;list-style:none}
+    @media(min-width:640px){.footer-nav{gap:1.5rem}}
+    .footer-nav a{font-size:.6875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s ease}
+    .footer-nav a:hover{color:rgba(255,255,255,.6)}
+    .footer-nav a:focus-visible{outline:none;text-decoration:underline;text-underline-offset:2px}
+    @media(min-width:640px){.footer-nav a{font-size:.75rem}}
+    .divider{width:1px;height:.75rem;background:rgba(255,255,255,.15)}
+    .copyright{margin-top:.5rem;text-align:center;font-size:.625rem;color:rgba(255,255,255,.25)}
+    @media(min-width:640px){.copyright{font-size:.6875rem}}
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Video Background -->
+    <video class="bg" autoplay muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true">
+      <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <!-- LIVE Badge -->
+    <div class="live" id="live" aria-label="Live broadcast indicator" aria-live="polite">
+      <div class="live-inner">
+        <span class="dot-wrap">
+          <span class="dot-ping"></span>
+          <span class="dot-solid"></span>
+        </span>
+        <span class="live-text">LIVE</span>
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="center" id="center">
+      <span class="logo">HubVideo</span>
+      <h1>Watch the Full Video</h1>
+      <p class="subtitle">Continue to watch this video on HubVideo.</p>
+      <div class="cta-wrap" id="cta">
+        <a class="cta" href="https://www.trendingvideos.online/" target="_blank" rel="noopener noreferrer" aria-label="Watch Full Video on HubVideo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd"/>
+          </svg>
+          <span>Watch Full Video</span>
+        </a>
+        <p class="note">By continuing, you'll be taken to HubVideo to watch the complete video.</p>
+      </div>
+    </div>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-grad" aria-hidden="true"></div>
+
+    <!-- Footer -->
+    <footer>
+      <nav aria-label="Legal">
+        <ul class="footer-nav">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li class="divider" aria-hidden="true"></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li class="divider" aria-hidden="true"></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2026 HubVideo. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    var v=document.querySelector('video.bg'),o=document.getElementById('overlay'),c=document.getElementById('center'),t=document.getElementById('cta'),l=document.getElementById('live');
+    function show(){o.classList.add('show');c.classList.add('show');t.classList.add('show');l.classList.add('show')}
+    if(v&&v.readyState>=3){show();v.play().catch(function(){})}
+    else if(v){v.addEventListener('canplay',function(){show();v.play().catch(function(){})},{once:true})}
+  </script>
+</body>
+</html>
